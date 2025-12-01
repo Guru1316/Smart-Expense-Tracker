@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.tracker.smart_expense_tracker.ChartsController"
+            prefWidth="1200" prefHeight="800">
+
+    <top>
+        <HBox spacing="15" alignment="CENTER_LEFT"
+              style="-fx-background-color:#001b45; -fx-padding:15;">
+            <Button text="← Back"
+                    onAction="#goBack"
+                    style="-fx-font-size:16px; -fx-text-fill:white; -fx-background-color:#003d7a;"/>
+
+            <Label text="Advanced Expense Analytics"
+                   style="-fx-text-fill:white; -fx-font-size:22px; -fx-font-weight:bold;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <ComboBox fx:id="filterYear" promptText="Year" style="-fx-pref-width:120;"/>
+            <ComboBox fx:id="filterMonth" promptText="Month" style="-fx-pref-width:120;"/>
+            <ComboBox fx:id="filterCategory" promptText="Category" style="-fx-pref-width:150;"/>
+
+            <Button text="Apply Filters" onAction="#applyFilters"
+                    style="-fx-background-color:#ffb703; -fx-font-weight:bold;"/>
+
+            <Button text="Reset" onAction="#resetFilters"
+                    style="-fx-background-color:#8ecae6;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-padding:0;">
+
+            <!-- FIX ADDED: fx:id="chartsContainer" -->
+            <VBox fx:id="chartsContainer" spacing="35" style="-fx-padding:25;" prefWidth="1150">
+
+                <Label text="Overview" style="-fx-font-size:22px; -fx-font-weight:bold;"/>
+
+                <HBox spacing="25">
+                    <VBox spacing="10">
+                        <Label text="Category Distribution (Pie Chart)"
+                               style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+                        <PieChart fx:id="pieCategorySplit" prefWidth="500" prefHeight="350"/>
+                    </VBox>
+
+                    <VBox spacing="10">
+                        <Label text="Category Total Amount (Bar Chart)"
+                               style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+                        <BarChart fx:id="barCategoryTotals" prefWidth="500" prefHeight="350">
+                            <xAxis><CategoryAxis label="Category"/></xAxis>
+                            <yAxis><NumberAxis label="Amount"/></yAxis>
+                        </BarChart>
+                    </VBox>
+                </HBox>
+
+                <Label text="Trends" style="-fx-font-size:22px; -fx-font-weight:bold;"/>
+
+                <HBox spacing="25">
+                    <VBox spacing="10">
+                        <Label text="Monthly Spending Trend (Line Chart)"
+                               style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+                        <LineChart fx:id="lineMonthlyTrend" prefWidth="550" prefHeight="350">
+                            <xAxis><CategoryAxis label="Month"/></xAxis>
+                            <yAxis><NumberAxis label="Amount"/></yAxis>
+                        </LineChart>
+                    </VBox>
+
+                    <VBox spacing="10">
+                        <Label text="Yearly Trend (Line Chart)"
+                               style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+                        <LineChart fx:id="lineYearlyTrend" prefWidth="550" prefHeight="350">
+                            <xAxis><CategoryAxis label="Year"/></xAxis>
+                            <yAxis><NumberAxis label="Amount"/></yAxis>
+                        </LineChart>
+                    </VBox>
+                </HBox>
+
+                <Label text="Daily &amp; Comparison" style="-fx-font-size:22px; -fx-font-weight:bold;"/>
+
+                <HBox spacing="25">
+                    <VBox spacing="10">
+                        <Label text="Daily Spending Trend (Area Chart)"
+                               style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+                        <AreaChart fx:id="areaDailyTrend" prefWidth="550" prefHeight="350">
+                            <xAxis><CategoryAxis label="Day"/></xAxis>
+                            <yAxis><NumberAxis label="Amount"/></yAxis>
+                        </AreaChart>
+                    </VBox>
+
+                    <VBox spacing="10">
+                        <Label text="Category Comparison (Bar Chart)"
+                               style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+                        <BarChart fx:id="barCategoryComparison" prefWidth="550" prefHeight="350">
+                            <xAxis><CategoryAxis label="Category"/></xAxis>
+                            <yAxis><NumberAxis label="Amount"/></yAxis>
+                        </BarChart>
+                    </VBox>
+                </HBox>
+
+                <Label text="Advanced Visuals" style="-fx-font-size:22px; -fx-font-weight:bold;"/>
+
+                <HBox spacing="25">
+                    <VBox spacing="10">
+                        <Label text="Scatter: Amount vs Date"
+                               style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+                        <ScatterChart fx:id="scatterAmountDate" prefWidth="550" prefHeight="350">
+                            <xAxis><CategoryAxis label="Date"/></xAxis>
+                            <yAxis><NumberAxis label="Amount"/></yAxis>
+                        </ScatterChart>
+                    </VBox>
+
+                    <VBox spacing="10">
+                        <Label text="Top 5 Highest Spending Days"
+                               style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+                        <BarChart fx:id="barTop5Days" prefWidth="550" prefHeight="350">
+                            <xAxis><CategoryAxis label="Date"/></xAxis>
+                            <yAxis><NumberAxis label="Amount"/></yAxis>
+                        </BarChart>
+                    </VBox>
+                </HBox>
+
+                <Label text="Heatmap &amp; Deep Analysis" style="-fx-font-size:22px; -fx-font-weight:bold;"/>
+
+                <HBox spacing="25">
+                    <VBox spacing="10">
+                        <Label text="Weekly Heatmap (Simulated)"
+                               style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+                        <BarChart fx:id="barWeeklyHeatmap" prefWidth="550" prefHeight="350">
+                            <xAxis><CategoryAxis label="Day"/></xAxis>
+                            <yAxis><NumberAxis label="Amount"/></yAxis>
+                        </BarChart>
+                    </VBox>
+
+                    <VBox spacing="10">
+                        <Label text="Month vs Category (Stacked Bar)"
+                               style="-fx-font-size:18px; -fx-font-weight:bold;"/>
+                        <StackedBarChart fx:id="stackedMonthVsCategory" prefWidth="550" prefHeight="350">
+                            <xAxis><CategoryAxis label="Month"/></xAxis>
+                            <yAxis><NumberAxis label="Amount"/>
+                            </yAxis>
+                        </StackedBarChart>
+                    </VBox>
+                </HBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

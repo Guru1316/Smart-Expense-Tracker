@@ -1,0 +1,64 @@
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tracker.smart_expense_tracker.ViewExpensesController">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-background-color:#001b45; -fx-padding:15;">
+            <Button text="← Back"
+                    onAction="#goBack"
+                    style="-fx-font-size:14px; -fx-text-fill:white; -fx-background-color:#003d7a;" />
+
+            <Label text="Expense List"
+                   style="-fx-text-fill:white; -fx-font-size:20px; -fx-font-weight:bold;" />
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <!-- CATEGORY FILTER -->
+            <ComboBox fx:id="cbFilterCategory"
+                      promptText="Category"
+                      style="-fx-pref-width:140;" />
+
+            <!-- FROM DATE -->
+            <DatePicker fx:id="dateFrom" promptText="From" />
+
+            <!-- TO DATE -->
+            <DatePicker fx:id="dateTo" promptText="To" />
+
+            <!-- SEARCH -->
+            <TextField fx:id="txtSearch"
+                       promptText="Search"
+                       style="-fx-pref-width:150;" />
+
+            <Button text="Apply" onAction="#applyFilters"
+                    style="-fx-background-color:#ffb703;" />
+
+            <Button text="Clear" onAction="#clearFilters"
+                    style="-fx-background-color:#8ecae6;" />
+        </HBox>
+    </top>
+
+    <!-- CENTER TABLE -->
+    <center>
+        <VBox spacing="10" style="-fx-padding:20;">
+            <TableView fx:id="expensesTable" VBox.vgrow="ALWAYS">
+
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="80" />
+                    <TableColumn fx:id="colAmount" text="Amount" prefWidth="120" />
+                    <TableColumn fx:id="colCategory" text="Category" prefWidth="180" />
+                    <TableColumn fx:id="colDate" text="Date" prefWidth="150" />
+                    <TableColumn fx:id="colNotes" text="Notes" prefWidth="250" />
+                    <TableColumn fx:id="colActions" text="Actions" prefWidth="150" />
+                </columns>
+
+            </TableView>
+        </VBox>
+    </center>
+
+</BorderPane>

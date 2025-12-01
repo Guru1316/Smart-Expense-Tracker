@@ -1,0 +1,57 @@
+/* Global */
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #0d1b2a;
+}
+
+/* Sidebar */
+.sidebar {
+    -fx-background-color: #1b263b;
+    -fx-padding: 20;
+    -fx-spacing: 20;
+}
+
+.sidebar-title {
+    -fx-text-fill: #fff;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.sidebar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e0e1dd;
+    -fx-font-size: 16px;
+    -fx-padding: 10 15;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.sidebar-btn:hover {
+    -fx-background-color: #415a77;
+    -fx-text-fill: white;
+}
+
+.header-title {
+    -fx-text-fill: #fff;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+/* Cards */
+.card {
+    -fx-background-color: #1b263b;
+    -fx-padding: 20;
+    -fx-spacing: 10;
+    -fx-background-radius: 12;
+    -fx-pref-width: 250;
+}
+
+.card-title {
+    -fx-text-fill: #778da9;
+    -fx-font-size: 16px;
+}
+
+.card-value {
+    -fx-text-fill: #e0e1dd;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}

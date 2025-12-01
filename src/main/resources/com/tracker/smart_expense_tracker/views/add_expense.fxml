@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.tracker.smart_expense_tracker.AddExpenseController">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox spacing="10" style="-fx-background-color: #0A1F44; -fx-padding: 15;">
+            <Button text="← Back"
+                    onAction="#goBack"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Label text="Add New Expense"
+                   style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <!-- MAIN FORM -->
+    <center>
+        <VBox spacing="20" alignment="CENTER" style="-fx-padding: 40 60 40 60;">
+
+            <!-- AMOUNT -->
+            <VBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Amount (₹)" style="-fx-font-size: 16px;"/>
+                <TextField fx:id="txtAmount"
+                           promptText="Enter amount"
+                           style="-fx-font-size: 15px; -fx-padding: 8;"/>
+            </VBox>
+
+            <!-- CATEGORY -->
+            <VBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Category" style="-fx-font-size: 16px;"/>
+                <ComboBox fx:id="cbCategory"
+                          promptText="Choose Category"
+                          style="-fx-font-size: 15px; -fx-padding: 8;"/>
+            </VBox>
+
+            <!-- DATE -->
+            <VBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Date" style="-fx-font-size: 16px;"/>
+                <DatePicker fx:id="datePicker"
+                            style="-fx-font-size: 15px;"/>
+            </VBox>
+
+            <!-- NOTES -->
+            <VBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Notes" style="-fx-font-size: 16px;"/>
+                <TextArea fx:id="txtNotes"
+                          promptText="Enter notes"
+                          prefRowCount="3"
+                          style="-fx-font-size: 15px; -fx-padding: 8;"/>
+            </VBox>
+
+            <!-- SAVE BUTTON -->
+            <Button text="Save Expense"
+                    onAction="#saveExpense"
+                    style="-fx-background-color: #1A73E8; -fx-text-fill: white;
+                           -fx-font-size: 16px; -fx-font-weight: bold;
+                           -fx-padding: 10 30 10 30; -fx-background-radius: 8;"/>
+
+        </VBox>
+    </center>
+
+</BorderPane>

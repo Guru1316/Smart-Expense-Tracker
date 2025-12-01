@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.tracker.smart_expense_tracker.EditExpenseController"
+            prefWidth="500" prefHeight="420">
+
+    <top>
+        <HBox spacing="10" style="-fx-background-color:#001b45; -fx-padding:15;">
+            <Label text="Edit Expense"
+                   style="-fx-text-fill:white; -fx-font-size:20px; -fx-font-weight:bold;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="15" style="-fx-padding:20;" alignment="CENTER_LEFT">
+
+            <Label text="Amount (₹)" />
+            <TextField fx:id="txtAmount" promptText="Enter amount" />
+
+            <Label text="Category" />
+            <ComboBox fx:id="cbCategory" promptText="Choose category" />
+
+            <Label text="Date" />
+            <DatePicker fx:id="datePicker" />
+
+            <Label text="Notes" />
+            <TextArea fx:id="txtNotes" prefRowCount="3" />
+
+            <Button text="Update Expense"
+                    onAction="#updateExpense"
+                    style="-fx-background-color:#0077cc;
+                           -fx-text-fill:white;
+                           -fx-padding:10 30 10 30;
+                           -fx-font-size:15px;
+                           -fx-background-radius:8;"/>
+
+        </VBox>
+    </center>
+
+</BorderPane>

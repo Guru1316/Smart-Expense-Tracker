@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.tracker.smart_expense_tracker.DashboardController"
+            stylesheets="@styles.css"
+            prefWidth="1000" prefHeight="700">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox styleClass="sidebar">
+
+            <Label text="Smart Expense" styleClass="sidebar-title"/>
+
+            <Button text="Dashboard" styleClass="sidebar-btn" fx:id="btnDashboard"/>
+            <Button text="Add Expense" styleClass="sidebar-btn" fx:id="btnAddExpense"/>
+            <Button text="View Expenses" styleClass="sidebar-btn" fx:id="btnViewExpenses"/>
+            <Button text="Analytics" styleClass="sidebar-btn" fx:id="btnAnalytics"/>
+
+            <!-- NEW BUTTON -->
+            <Button text="Export CSV" styleClass="sidebar-btn" fx:id="btnExportCSV"/>
+
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <VBox spacing="20" style="-fx-padding: 20;">
+            <Label text="Dashboard Overview" styleClass="header-title"/>
+
+            <!-- Summary Cards -->
+            <HBox spacing="20">
+                <VBox styleClass="card">
+                    <Label text="Total Expenses" styleClass="card-title"/>
+                    <Label fx:id="lblTotalExpenses" styleClass="card-value"/>
+                </VBox>
+
+                <VBox styleClass="card">
+                    <Label text="Today’s Spending" styleClass="card-title"/>
+                    <Label fx:id="lblToday" styleClass="card-value"/>
+                </VBox>
+
+                <VBox styleClass="card">
+                    <Label text="Top Category" styleClass="card-title"/>
+                    <Label fx:id="lblTopCategory" styleClass="card-value"/>
+                </VBox>
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>
